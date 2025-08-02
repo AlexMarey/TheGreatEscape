@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://twaf1dtk4iam"]
+
+[ext_resource type="Texture2D" uid="uid://bu04iw45n7bk4" path="res://assets/spritesheet_characters.png" id="1_omopo"]
+[ext_resource type="Script" path="res://entities/zoo_keepers/ZooKeeper.gd" id="1_wyl8v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_toql0"]
+atlas = ExtResource("1_omopo")
+region = Rect2(296, 396, 35, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4pyrm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_toql0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08a3n"]
+radius = 16.0
+
+[node name="ZooKeeper" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_wyl8v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4pyrm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_08a3n")
+
+[node name="Marker2D" type="Marker2D" parent="." groups=["player"]]
+position = Vector2(360, 144)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_postprocessing = 1
+debug_enabled = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
